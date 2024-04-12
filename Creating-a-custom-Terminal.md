@@ -24,6 +24,11 @@ public class MinimalTerminal : ITerminal {
 
     public void AddCommand(ICommand command) => _commands[command.GetName()] = command;
 
+    public IEnumerable<ICommand> GetCommands(bool includeBuiltins) {
+        return includeBuiltins ? _commands : _commands.Where(command => !VanillinTerminal.GetBuiltinCommands(GetDriver()).Contains(command));
+    }
+
+
     private void OnSubmit(string text) {
         string input = text;
         if (_currentCommand == null) {
@@ -45,6 +50,8 @@ public class MinimalTerminal : ITerminal {
     private void OnEnterTerminal(bool firstTime) {
         _driver.DisplayText("Welcome!\n", true);
     }
+
+
 }
 ```
 To register this, you would simply call the following:
