@@ -1,5 +1,8 @@
 All you really have to do to create a custom Terminal is to implement `ITerminal`. And register a method with the signature `ITerminal MyConstructor(InputFieldDriver driver)` via `AdvancedTerminalAPI.ReplaceITerminal`.
 
+> [!NOTE]
+> If you want to implement your own Terminal, please also look at [[Creating a custom Command|Creating-a-custom-Command]] for a better understanding how proper Terminals work.
+
 # Creating a minimal Terminal
 The following is an example of a minimal Terminal, which should serve as an overview of how an ITerminal implementation could work:
 ```cs
