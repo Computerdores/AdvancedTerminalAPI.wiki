@@ -47,9 +47,9 @@ public class MinimalTerminal : ITerminal {
     }
 }
 ```
-To register this you would simply call the following:
+To register this, you would simply call the following:
 ```cs
 AdvancedTerminalAPI.ReplaceITerminal(d => new MinimalTerminal(d));
 ```
 > [!NOTE]
-> If you try to actually use this in the Game, you will quickly notice that the experience of using this is quite horrible. <br> For that reason, if you are looking for Starting Point take a look at the `VanillinTerminal` instead.
+> If you try to actually use this in the Game, you will quickly notice that the experience of using this is quite horrible. <br> For that reason, if you are looking for a Starting Point take a look at the `VanillinTerminal` instead.
