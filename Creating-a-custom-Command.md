@@ -93,3 +93,9 @@ public class TNCCommand : ICommand {
     public ICommand CloneStateless() => new TNCCommand();
 }
 ```
+
+# Optional Interfaces
+If you want to enhance the experience of using your command, you can also implement optional Interfaces like `IDescribable` or `IPredictable`:
+- `IDescribable`: This lets Terminals that support it automatically add your command to their Help menu according to the Information provided via the interface.
+- `IPredictable`: Terminals that support auto completion will use the this to let your command determine how the arguments for it should be auto completed.
+- `IAliasable`: Terminals will, when adding your command, also add the Commands provided via the interface.
